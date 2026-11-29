@@ -2,7 +2,7 @@
 import type { Band } from '../schemas/air.js';
 import { bandRank } from './aqi.js';
 import { partSummary, cleanestPart, type PlanContext } from './context.js';
-import { clockLabel, type Part } from './day.js';
+import { clockLabel, isLaterDay, type Part } from './day.js';
 import type { Member } from '../schemas/profile.js';
 
 export const PILLARS = ['routine', 'indoor', 'switch'] as const;
@@ -45,11 +45,11 @@ export const usualBand = (context: PlanContext): Band =>
     ? context.air.band
     : partSummary(context, context.profile.outdoor).band;
 
-/** "4 pm (AQI 180)" for the cleanest waking hour, or a fallback phrase. O(1). */
+/** "4 pm (AQI 180)", or "4 pm tomorrow (AQI 180)", for the cleanest waking hour, or a fallback phrase. O(1). */
 export const cleanestLabel = (context: PlanContext): string =>
   context.cleanest === null
     ? 'the cleanest hour shown in the forecast'
-    : `${clockLabel(context.cleanest.time)} (AQI ${String(context.cleanest.aqi)})`;
+    : `${clockLabel(context.cleanest.time)}${isLaterDay(context.cleanest.time, context.air.observedAt) ? ' tomorrow' : ''} (AQI ${String(context.cleanest.aqi)})`;
 
 export const cleanestSlot = (context: PlanContext): Slot => cleanestPart(context);
 

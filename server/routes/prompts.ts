@@ -4,6 +4,7 @@
  */
 import { shortlist } from '../../shared/domain/actions.js';
 import { contextOf, type PlanContext } from '../../shared/domain/context.js';
+import { isLaterDay } from '../../shared/domain/day.js';
 import { LIMITS } from '../../shared/schemas/limits.js';
 import type { PlanInput } from '../../shared/schemas/plan.js';
 
@@ -42,6 +43,8 @@ export function planData(context: PlanContext): string {
       observedAt: air.observedAt,
       partsOfDay: context.parts,
       cleanestHour: context.cleanest,
+      cleanestHourIsTomorrow:
+        context.cleanest !== null && isLaterDay(context.cleanest.time, air.observedAt),
     },
     shortlist: shortlist(context).map((rule) => ({
       id: rule.id,
@@ -53,7 +56,7 @@ export function planData(context: PlanContext): string {
 }
 
 export const PLAN_PROMPT: TaskPrompt<PlanInput> = {
-  version: 'plan-1',
+  version: 'plan-2',
   system: PLAN_SYSTEM,
   /** The household and its air as fenced JSON data. O(n). */
   prompt: (input) =>

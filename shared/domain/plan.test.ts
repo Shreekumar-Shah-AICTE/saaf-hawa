@@ -191,4 +191,13 @@ describe('Every rule, every household, every kind of day', () => {
     expect(cleanestPart(context)).toBe('morning');
     expect(cleanestLabel(context)).toBe('the cleanest hour shown in the forecast');
   });
+
+  it('says "tomorrow" when the cleanest hour falls on the next day', () => {
+    const late: AirReport = {
+      ...DELHI_AIR,
+      observedAt: '2026-11-29T21:00',
+      hours: [{ ...DELHI_AIR.hours[0]!, time: '2026-11-30T15:00', aqi: 110 }],
+    };
+    expect(cleanestLabel(contextOf(PARENT, late))).toBe('3 pm tomorrow (AQI 110)');
+  });
 });
