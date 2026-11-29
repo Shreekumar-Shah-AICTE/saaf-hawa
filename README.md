@@ -11,8 +11,8 @@ Live air readings for any place in India, turned into a plan for one household: 
 | Problem fit | Live AQI from a public source with source and time on screen; any Indian city or "Use my location"; Gemini personalises from 21 code-checked actions across routines, indoor air and low-emission swaps; Morning / Afternoon / Evening plan; English and Hindi | `server/routes/air.ts`, `shared/domain/rules-*.ts`, `src/ui/` |
 | Code quality | 8 one-way layers enforced by lint; one request boundary; strict TypeScript, no `any`, no casts on parsed JSON; every upstream answer schema-checked | `eslint.config.js`, `server/http/handle.ts`, `docs/ARCHITECTURE.md` |
 | Security | Strict CSP (no `unsafe-*`), HSTS and headers; shared Redis rate limits that fail closed; salted client keys; secrets server-only; strict input schemas | `vercel.json`, `server/infra/limiter.ts`, `SECURITY.md` |
-| Efficiency | <!-- facts:runtime_dependencies -->0<!-- /facts --> runtime dependencies; air cached 15 min, checked answers 1 h; fast model first; one time budget per request | `server/infra/config.ts`, `server/infra/cache.ts` |
-| Testing | <!-- facts:unit_tests -->0<!-- /facts --> unit tests (100% domain coverage, 95% overall gate) and <!-- facts:e2e_tests -->0<!-- /facts --> browser tests on desktop and mobile | `vite.config.ts`, `shared/domain/*.test.ts`, `e2e/` |
+| Efficiency | <!-- facts:runtime_dependencies -->6<!-- /facts --> runtime dependencies; air cached 15 min, checked answers 1 h; fast model first; one time budget per request | `server/infra/config.ts`, `server/infra/cache.ts` |
+| Testing | <!-- facts:unit_tests -->113<!-- /facts --> unit tests (100% domain coverage, 95% overall gate) and <!-- facts:e2e_tests -->4<!-- /facts --> browser tests on desktop and mobile | `vite.config.ts`, `shared/domain/*.test.ts`, `e2e/` |
 | Accessibility | WCAG 2.2 AA: axe in browser tests, labelled fields and fieldsets, live status, focus moved to the plan, 44px targets tested, AA band colours | `src/ui/`, `src/styles.css`, `e2e/app.spec.ts` |
 
 ## What it does
