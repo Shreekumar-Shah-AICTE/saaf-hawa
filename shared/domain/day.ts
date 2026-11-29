@@ -6,6 +6,9 @@ import type { Band, Hour } from '../schemas/air.js';
 import { bandOf } from './aqi.js';
 import { PART_HOURS } from './tables.js';
 
+/** Length of the `YYYY-MM-DD` date part of a local ISO time. */
+const DATE_LENGTH = 10;
+
 /** Index of the hour digits in a local "YYYY-MM-DDTHH:mm" time. */
 const HOUR_AT = 11;
 const HALF_DAY = 12;
@@ -68,3 +71,7 @@ export function clockLabel(time: string): string {
   const twelve = hour % HALF_DAY === 0 ? HALF_DAY : hour % HALF_DAY;
   return `${String(twelve)} ${suffix}`;
 }
+
+/** True when `time` falls on a later calendar day than `reference` (both local ISO). O(1). */
+export const isLaterDay = (time: string, reference: string): boolean =>
+  time.slice(0, DATE_LENGTH) > reference.slice(0, DATE_LENGTH);

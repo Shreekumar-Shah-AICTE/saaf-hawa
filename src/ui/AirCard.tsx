@@ -1,6 +1,6 @@
 /** Live air for the chosen place: the AQI, each pollutant, the day ahead, source and time. */
 import { POLLUTANTS, type AirReport } from '../../shared/schemas/air.js';
-import { clockLabel, type PartSummary } from '../../shared/domain/day.js';
+import { clockLabel, isLaterDay, type PartSummary } from '../../shared/domain/day.js';
 import type { Hour } from '../../shared/schemas/air.js';
 import { BAND_LABELS, POLLUTANT_LABELS, SLOT_LABELS } from './copy.js';
 
@@ -79,7 +79,12 @@ export function AirCard({ air, place, parts, cleanest }: Props) {
       <DayParts parts={parts} />
       {cleanest === null ? null : (
         <p className="cleanest">
-          Cleanest hour ahead: <strong>{clockLabel(cleanest.time)}</strong> (AQI {cleanest.aqi}).
+          Cleanest hour ahead:{' '}
+          <strong>
+            {clockLabel(cleanest.time)}
+            {isLaterDay(cleanest.time, air.observedAt) ? ' tomorrow' : ''}
+          </strong>{' '}
+          (AQI {cleanest.aqi}).
         </p>
       )}
       <p className="source">

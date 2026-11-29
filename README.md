@@ -2,7 +2,7 @@
 
 Live air readings for any place in India, turned into a plan for one household: when to go out, how to clean the air at home, and lower-emission swaps, each with what it changes in numbers.
 
-**Live app:** LIVE_URL · **Try it:** tap a sample household ("Delhi parent, child plays outside in the evening" is the problem statement's own example).
+**Live app:** https://saaf-hawa-india.vercel.app · **Try it:** tap a sample household ("Delhi parent, child plays outside in the evening" is the problem statement's own example).
 
 ## Quality at a glance
 

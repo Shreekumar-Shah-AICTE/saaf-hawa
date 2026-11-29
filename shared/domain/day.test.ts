@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { DELHI_AIR } from '../test/fixtures.js';
-import { cleanestHour, clockLabel, hourKey, hourOf, partOf, summariseDay } from './day.js';
+import {
+  cleanestHour,
+  clockLabel,
+  hourKey,
+  hourOf,
+  isLaterDay,
+  partOf,
+  summariseDay,
+} from './day.js';
 
 describe('Parts of the day', () => {
   it('reads local hours and names the part of the day they fall in', () => {
@@ -34,5 +42,10 @@ describe('Parts of the day', () => {
     expect(cleanestHour([{ time: '2026-11-29T02:00', aqi: 10, pm25: 5 }])).toBeNull();
     expect(cleanestHour([])).toBeNull();
     expect(summariseDay([])).toEqual([]);
+  });
+
+  it('tells when an hour falls on the next day', () => {
+    expect(isLaterDay('2026-11-30T15:00', '2026-11-29T19:30')).toBe(true);
+    expect(isLaterDay('2026-11-29T21:00', '2026-11-29T19:30')).toBe(false);
   });
 });
