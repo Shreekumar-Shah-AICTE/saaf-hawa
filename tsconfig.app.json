@@ -1,0 +1,12 @@
+{
+  "//": "Browser side: React UI and the API client. Shared contracts and domain are checked again here.",
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "types": ["vite/client"]
+  },
+  "include": ["src", "shared"]
+}

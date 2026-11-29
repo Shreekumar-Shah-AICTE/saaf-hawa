@@ -1,0 +1,544 @@
+/* One stylesheet: system fonts, AA contrast, visible focus, 44px targets, CPCB band colours, reduced motion. */
+:root {
+  --ink: #14212b;
+  --muted: #47566a;
+  --paper: #ffffff;
+  --sky: #eef6f8;
+  --panel: #f5f8fa;
+  --line: #c3d0da;
+  --brand: #0b5563;
+  --brand-dark: #073b45;
+  --brand-ink: #ffffff;
+  --accent: #e8f3ec;
+  --focus: #b3261e;
+  --alert: #8a1c14;
+  --radius: 12px;
+  --gap: 1rem;
+  /* India's National AQI band colours (CPCB), with text colours that keep 4.5:1 contrast. */
+  --band-good: #1e7b34;
+  --band-satisfactory: #9ccc4f;
+  --band-moderate: #f2d43d;
+  --band-poor: #f08c1a;
+  --band-very-poor: #d62828;
+  --band-severe: #7d1010;
+  color: var(--ink);
+  background: var(--paper);
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    'Noto Sans',
+    sans-serif;
+  font-size: 100%;
+  line-height: 1.5;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(180deg, var(--sky) 0, var(--paper) 22rem);
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--gap);
+  top: -4rem;
+  padding: 0.75rem 1rem;
+  background: var(--brand);
+  color: var(--brand-ink);
+  border-radius: var(--radius);
+  z-index: 1;
+}
+
+.skip-link:focus {
+  top: var(--gap);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.site-header,
+main,
+.site-footer {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: var(--gap) calc(var(--gap) * 1.25);
+}
+
+.site-header {
+  padding-top: 2rem;
+}
+
+.brand {
+  margin: 0;
+  display: inline-block;
+  padding: 0.15rem 0.75rem;
+  border-radius: 999px;
+  background: var(--brand);
+  color: var(--brand-ink);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.site-header h1 {
+  margin: 0.75rem 0 0.5rem;
+  color: var(--brand-dark);
+  font-size: clamp(1.6rem, 1.2rem + 2vw, 2.5rem);
+  line-height: 1.2;
+}
+
+.lede {
+  max-width: 44rem;
+  font-size: 1.1rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+h2 {
+  color: var(--brand-dark);
+  margin: 0 0 0.75rem;
+  font-size: 1.35rem;
+}
+
+h3 {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+h4 {
+  margin: 0.25rem 0;
+  font-size: 1.05rem;
+}
+
+.site-footer {
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  font-size: 0.95rem;
+  margin-top: 2rem;
+}
+
+.presets {
+  margin-bottom: 1.5rem;
+}
+
+.preset-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.preset-list li {
+  flex: 1 1 18rem;
+}
+
+.preset {
+  width: 100%;
+  text-align: left;
+}
+
+.layout {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr;
+  align-items: start;
+}
+
+/* On phones the live air and the plan come first, right under the sample households. */
+.results {
+  order: -1;
+}
+
+@media (min-width: 60rem) {
+  .layout {
+    grid-template-columns: minmax(20rem, 26rem) 1fr;
+  }
+
+  .results {
+    order: 0;
+  }
+}
+
+.profile,
+.air,
+.plan {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: 0 1px 3px rgb(20 33 43 / 8%);
+}
+
+.results {
+  display: grid;
+  gap: 1.25rem;
+}
+
+fieldset {
+  display: grid;
+  gap: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.75rem var(--gap) var(--gap);
+  margin: 0 0 var(--gap);
+  background: var(--panel);
+}
+
+legend {
+  font-weight: 700;
+  padding: 0 0.35rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.pair {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: 1fr 1fr;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.check input {
+  width: 1.4rem;
+  height: 1.4rem;
+  min-height: 0;
+  margin: 0;
+  accent-color: var(--brand);
+}
+
+.hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+  min-height: 44px;
+  border-radius: 8px;
+}
+
+input,
+select,
+textarea {
+  border: 1px solid var(--muted);
+  padding: 0.5rem 0.75rem;
+  background: var(--paper);
+  color: var(--ink);
+  width: 100%;
+}
+
+textarea {
+  resize: vertical;
+}
+
+button {
+  border: 2px solid var(--brand);
+  background: var(--brand);
+  color: var(--brand-ink);
+  padding: 0.5rem 1.25rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+button:hover:not(:disabled) {
+  background: var(--brand-dark);
+  border-color: var(--brand-dark);
+}
+
+button.secondary {
+  background: var(--paper);
+  color: var(--brand);
+}
+
+button.secondary:hover:not(:disabled) {
+  background: var(--accent);
+  color: var(--brand-dark);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.submit {
+  width: 100%;
+  font-size: 1.05rem;
+}
+
+.problem {
+  color: var(--alert);
+  font-weight: 600;
+}
+
+.status {
+  min-height: 1.5em;
+  margin: 0;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.empty {
+  border: 2px dashed var(--line);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  color: var(--muted);
+}
+
+/* Live air card */
+.aqi-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+}
+
+.aqi-row p {
+  margin: 0;
+  flex: 1 1 14rem;
+}
+
+.aqi-badge {
+  flex: 0 0 auto !important;
+  display: grid;
+  justify-items: center;
+  min-width: 8.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+}
+
+.aqi-number {
+  font-size: 2.75rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.aqi-label {
+  font-weight: 700;
+}
+
+.band-good,
+.band-very-poor,
+.band-severe {
+  color: #ffffff;
+}
+
+.band-satisfactory,
+.band-moderate,
+.band-poor {
+  color: #14212b;
+}
+
+.band-good {
+  background: var(--band-good);
+}
+
+.band-satisfactory {
+  background: var(--band-satisfactory);
+}
+
+.band-moderate {
+  background: var(--band-moderate);
+}
+
+.band-poor {
+  background: var(--band-poor);
+}
+
+.band-very-poor {
+  background: var(--band-very-poor);
+}
+
+.band-severe {
+  background: var(--band-severe);
+}
+
+.readings {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.readings caption {
+  text-align: left;
+  font-weight: 600;
+  padding-bottom: 0.25rem;
+}
+
+.readings th,
+.readings td {
+  border: 1px solid var(--line);
+  padding: 0.4rem 0.5rem;
+  text-align: center;
+}
+
+.readings th {
+  background: var(--panel);
+  font-size: 0.9rem;
+}
+
+.parts {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.75rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.5rem;
+}
+
+.part {
+  display: grid;
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+  font-weight: 600;
+}
+
+.part-name {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.cleanest {
+  margin: 0.25rem 0;
+}
+
+.source {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Plan */
+.headline {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+}
+
+.answer {
+  background: var(--accent);
+  border-radius: var(--radius);
+  padding: 0.25rem 1rem 0.75rem;
+  margin: 1rem 0;
+}
+
+.actions-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.action {
+  border: 1px solid var(--line);
+  border-left: 6px solid var(--brand);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+}
+
+.action p {
+  margin: 0.25rem 0;
+}
+
+.pillar-routine {
+  border-left-color: #0b5563;
+}
+
+.pillar-indoor {
+  border-left-color: #5a3e8c;
+}
+
+.pillar-switch {
+  border-left-color: #1e7b34;
+}
+
+.action-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tag {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+
+.tag-safety {
+  background: #fde8e6;
+  border-color: #e3a29b;
+  color: var(--alert);
+}
+
+.impact {
+  background: var(--panel);
+  border-radius: 6px;
+  padding: 0.35rem 0.6rem;
+}
+
+.impact-label {
+  font-weight: 700;
+}
+
+.totals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.totals li {
+  background: var(--accent);
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+}
+
+.totals strong {
+  display: block;
+  font-size: 1.4rem;
+  color: var(--brand-dark);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
