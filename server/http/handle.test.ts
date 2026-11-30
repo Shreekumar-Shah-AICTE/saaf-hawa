@@ -48,6 +48,10 @@ describe('Request boundary', () => {
     const cases: [Request, number][] = [
       [get, STATUS.methodNotAllowed],
       [post('/api/x', { n: 1 }, { 'content-type': 'text/plain' }), STATUS.unsupportedType],
+      [
+        new Request(`${ORIGIN}/api/x`, { method: 'POST', body: new Uint8Array([123, 125]) }),
+        STATUS.unsupportedType,
+      ],
       [post('/api/x', { n: 1 }, { 'content-length': '999' }), STATUS.tooLarge],
       [post('/api/x', { n: 1 }, { origin: 'https://evil.example' }), STATUS.forbidden],
       [post('/api/x', { n: 1 }, { origin: 'null' }), STATUS.forbidden],

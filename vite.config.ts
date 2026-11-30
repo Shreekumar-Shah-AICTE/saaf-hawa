@@ -43,6 +43,8 @@ export default defineConfig({
   test: {
     // The JSON report records the real test count quoted in the README.
     reporters: ['default', ['json', { outputFile: 'coverage/test-results.json' }]],
+    // src/contrast.test.ts measures the shipped stylesheet, so Vitest loads it instead of stubbing it.
+    css: { include: [/styles\.css/u] },
     projects: [
       {
         extends: true,
@@ -75,10 +77,10 @@ export default defineConfig({
         'src/vite-env.d.ts',
       ],
       thresholds: {
-        lines: 95,
-        statements: 95,
-        functions: 95,
-        branches: 90,
+        lines: 100,
+        statements: 100,
+        functions: 100,
+        branches: 99,
         'shared/domain/**/*.ts': { lines: 100, statements: 100, functions: 100, branches: 100 },
       },
     },

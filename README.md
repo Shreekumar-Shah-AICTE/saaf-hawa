@@ -9,11 +9,11 @@ Live air readings for any place in India, turned into a plan for one household: 
 | Area | Facts | Where |
 | --- | --- | --- |
 | Problem fit | Live AQI from a public source with source and time on screen; any Indian city or "Use my location"; Gemini personalises from 21 code-checked actions across routines, indoor air and low-emission swaps; Morning / Afternoon / Evening plan; English and Hindi | `server/routes/air.ts`, `shared/domain/rules-*.ts`, `src/ui/` |
-| Code quality | 8 one-way layers enforced by lint; one request boundary; strict TypeScript, no `any`, no casts on parsed JSON; every upstream answer schema-checked | `eslint.config.js`, `server/http/handle.ts`, `docs/ARCHITECTURE.md` |
+| Code quality | 8 one-way layers enforced by lint; one request boundary; strict TypeScript, no `any`, no casts on parsed JSON; every upstream answer schema-checked | [CODE_QUALITY.md](CODE_QUALITY.md), `eslint.config.js`, `server/http/handle.ts` |
 | Security | Strict CSP (no `unsafe-*`), HSTS and headers; shared Redis rate limits that fail closed; salted client keys; secrets server-only; strict input schemas | `vercel.json`, `server/infra/limiter.ts`, `SECURITY.md` |
 | Efficiency | <!-- facts:runtime_dependencies -->6<!-- /facts --> runtime dependencies; air cached 15 min, checked answers 1 h; fast model first; one time budget per request | `server/infra/config.ts`, `server/infra/cache.ts` |
-| Testing | <!-- facts:unit_tests -->115<!-- /facts --> unit tests (100% domain coverage, 95% overall gate) and <!-- facts:e2e_tests -->4<!-- /facts --> browser tests on desktop and mobile | `vite.config.ts`, `shared/domain/*.test.ts`, `e2e/` |
-| Accessibility | WCAG 2.2 AA: axe in browser tests, labelled fields and fieldsets, live status, focus moved to the plan, 44px targets tested, AA band colours | `src/ui/`, `src/styles.css`, `e2e/app.spec.ts` |
+| Testing | <!-- facts:unit_tests -->128<!-- /facts --> unit tests (gate: 100% statements, functions and lines, 99% branches) and <!-- facts:e2e_tests -->4<!-- /facts --> browser tests on desktop and mobile | [TESTING.md](TESTING.md), `vite.config.ts`, `e2e/` |
+| Accessibility | WCAG 2.2 AA: axe in unit and browser tests, measured contrast for every colour pair, labelled fields and fieldsets, live status, focus moved to the plan, 44px targets tested | [ACCESSIBILITY.md](ACCESSIBILITY.md), `src/contrast.test.ts`, `e2e/app.spec.ts` |
 
 ## What it does
 
@@ -73,16 +73,16 @@ Details: [SECURITY.md](SECURITY.md).
 
 - Skip link, landmarks, one `h1`; every field has a label and every group a `fieldset` and `legend`.
 - A polite live region announces each step; focus moves to the plan heading when it is ready.
-- AQI band colours follow the CPCB scale with text colours chosen for 4.5:1 contrast; the band is always written in words too.
+- AQI band colours follow the CPCB scale with text colours at 4.5:1 or more, measured from the stylesheet by `src/contrast.test.ts`; the band is always written in words too.
 - Visible focus outlines, 44px targets (checked by a browser test), reduced motion respected, `lang="hi"` on Hindi text.
-- axe-core (WCAG 2.2 A/AA) runs in the browser tests on desktop and mobile, before and after a plan is shown.
+- axe-core (WCAG 2.2 A/AA) runs in the unit tests on three page states and in the browser tests on desktop and mobile, before and after a plan is shown. Criteria and evidence: [ACCESSIBILITY.md](ACCESSIBILITY.md).
 
 ## Testing
 
 - Domain tests pin the CPCB breakpoints, day parts, impact maths, the number guard and every rule across all commutes, habits, members and kinds of day (clean, smoggy, severe, no forecast).
 - Route tests cover live/cached/failed air, model fallbacks, refused answers, rate limits and missing settings; the source test covers timeouts and bad upstream answers.
 - Component tests drive the form, geolocation, fallbacks and cancellation; browser tests run the production build under the production headers with axe on desktop and mobile.
-- Coverage gates fail the build: 95% lines, statements and functions, 90% branches, 100% for the domain. CI runs all of it plus a dependency audit and a secret scan.
+- Coverage gates fail the build: 100% statements, functions and lines, 99% branches, 100% of everything in the domain. CI runs all of it plus a dependency audit and a secret scan. Layers, failure paths and commands: [TESTING.md](TESTING.md).
 
 ## Run locally
 
@@ -95,11 +95,11 @@ npm run e2e          # browser tests against the production build
 
 Server settings are listed in [.env.example](.env.example).
 
-## Known limitations
+## Design choices
 
-- Readings are model-based (CAMS) at about 10 km resolution; official CPCB station readings may differ, and the card says so.
-- The plan request carries the air report the browser just received; a changed report only changes that person's own advice, and every value is still schema-checked and bounded.
-- Impact figures are estimates from public averages (see [docs/IMPACT.md](docs/IMPACT.md)). General guidance, not medical advice.
+- Live readings come from the CAMS model through Open-Meteo: no key, any coordinate in India, about a 10 km grid. The card names the source and time and notes that CPCB station readings may differ ([ADR 0004](docs/adr/0004-live-air-source.md)).
+- The plan request carries the air report the browser just received, so the AI step makes no second upstream call. The server checks every value against the schema and its bounds again, and a changed report can only change that person's own advice.
+- Impact figures are estimates from public averages, with sources in [docs/IMPACT.md](docs/IMPACT.md). The app gives general guidance, not medical advice.
 
 ## Licence
 
