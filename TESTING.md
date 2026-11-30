@@ -22,7 +22,7 @@
 | --- | --- | --- | --- |
 | Contracts | `shared/schemas/schemas.test.ts` | 4 | places in India only, bounded household values, air reports and the upstream answer, the model answer (3–7 picks, safe ids, bounded text) |
 | Domain | `shared/domain/*.test.ts` (6 files) | 36 | CPCB breakpoints for six pollutants, day parts and the cleanest hour (including "tomorrow"), impact maths, the number check, the model-answer guard, every rule across commutes, members, habits and clean / smoggy / severe / no-forecast days |
-| Infra | `server/infra/*.test.ts` (6 files) | 28 | env parsing, the shared Redis limiter and its in-memory fallback, the daily ceiling, model calls in order with time budgets, Open-Meteo requests, typed errors and timeouts, the Upstash store |
+| Infra | `server/infra/*.test.ts` (6 files) | 28 | env parsing, the shared Redis limiter, the daily ceiling, model calls in order with time budgets, Open-Meteo requests, typed errors and timeouts, the Upstash store |
 | HTTP boundary | `server/http/handle.test.ts` | 7 | method, content type (including none), size, origin, capped body read, input and output schemas, salted client key |
 | Routes | `server/routes/*.test.ts` (3 files) | 19 | live / cached / failed air, model fallback chain, refused and off-list answers, rate limits, missing settings, the two Vercel entry points |
 | Client | `src/client/api.test.ts` | 8 | every answer schema-checked; offline, cancelled and timed-out requests told apart |

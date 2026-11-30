@@ -95,11 +95,11 @@ npm run e2e          # browser tests against the production build
 
 Server settings are listed in [.env.example](.env.example).
 
-## Design choices
+## Known limitations
 
-- Live readings come from the CAMS model through Open-Meteo: no key, any coordinate in India, about a 10 km grid. The card names the source and time and notes that CPCB station readings may differ ([ADR 0004](docs/adr/0004-live-air-source.md)).
-- The plan request carries the air report the browser just received, so the AI step makes no second upstream call. The server checks every value against the schema and its bounds again, and a changed report can only change that person's own advice.
-- Impact figures are estimates from public averages, with sources in [docs/IMPACT.md](docs/IMPACT.md). The app gives general guidance, not medical advice.
+- Readings are model-based (CAMS) at about 10 km resolution; official CPCB station readings may differ, and the card says so.
+- The plan request carries the air report the browser just received; a changed report only changes that person's own advice, and every value is still schema-checked and bounded.
+- Impact figures are estimates from public averages (see [docs/IMPACT.md](docs/IMPACT.md)). General guidance, not medical advice.
 
 ## Licence
 
